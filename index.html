@@ -774,7 +774,7 @@ function refreshSummary(){
   if (!cart.length){ box.classList.remove("show"); box.textContent = ""; return; }
   box.textContent = orderText();
   box.classList.add("show");
-  $("#waBtn").href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(orderText());
+  $("#waBtn").href = "https://api.whatsapp.com/send?phone=201151366913&text=" + encodeURIComponent(orderText());
 }
 
 $("#waBtn").addEventListener("click", function(e){
