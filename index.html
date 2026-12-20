@@ -346,7 +346,7 @@
     <div class="wrap">
       <h1><span class="latin">AMUN</span> آمون</h1>
       <div class="tagline" dir="ltr">Authentic Egyptian Food, Modern Vibes</div>
-      <p>فول وطعمية وبيض فطار طوال اليوم، ساندويتشات لحوم وحواوشي وكشري وطواجن — على أصولها، وكل ساندويتش بعيش بلدي مصري.</p>
+      <p>فول وطعمية وبيض فطار طوال اليوم، ساندويتشات لحوم وحواوشي وكشري وطواجن — على أصولها، وكل ساندويتش بعيش بلدي أو شامي أو حبة كاملة على مزاجك.</p>
       <div class="chips">
         <span class="chip">الفطار طوال اليوم</span>
         <span class="chip">الكشري من 12 ظهرًا</span>
@@ -377,7 +377,7 @@
         <h2>حكاية <span class="latin">AMUN</span> آمون</h2>
         <p>اسم من قلب الحضارة، وأكل من قلب الشارع المصري. بنقدّم أطباق مصرية أصيلة بروح عصرية: فطار بلدي من أول اليوم، وكشري وطواجن في مواعيدها، وتغليف يليق بالاسم.</p>
         <ul>
-          <li>كل ساندويتشاتنا بعيش بلدي مصري أصيل.</li>
+          <li>كل ساندويتش بعيش بلدي أو شامي أو حبة كاملة — إنت تختار.</li>
           <li>اطلب من الموبايل وابعت طلبك واتساب في ثواني.</li>
           <li>الدفع كاش عند الاستلام أو التوصيل.</li>
         </ul>
@@ -491,7 +491,7 @@ var CONFIG = {
 var SP = "ساندويتش", PL = "طبق";
 var MENU = [
  { id:"ful", ar:"الفول", en:"Ful", when:"فطار طوال اليوم",
-   note:"فول مدمس على نار هادية، في ساندويتش بعيش بلدي أو طبق.",
+   note:"فول مدمس على نار هادية، في ساندويتش أو طبق، والعيش بلدي أو شامي أو حبة كاملة.",
    items:[
     {ar:"فول كلاسيك",en:"Classic Ful",desc:"فول بالليمون والكمون وزيت الزيتون.",v:[[SP,35],[PL,70]]},
     {ar:"فول إسكندراني",en:"Alexandrian Ful",desc:"خلطة إسكندراني بالطماطم والفلفل والثوم.",v:[[SP,40],[PL,75]]},
@@ -526,7 +526,7 @@ var MENU = [
     {ar:"ميكس بيض آمون",en:"AMUN Egg Mix",desc:"بسطرمة وسجق وجبنة مع البيض.",v:[[SP,75],[PL,115]],star:"سيجنتشر"}
    ]},
  { id:"meat", ar:"ساندويتشات وأطباق اللحوم", en:"Meat Sandwiches & Plates",
-   note:"كبدة وسجق وشاورما على الطاسة، ساندويتش بعيش بلدي أو طبق.",
+   note:"كبدة وسجق وشاورما على الطاسة، ساندويتش أو طبق، والعيش بلدي أو شامي أو حبة كاملة.",
    items:[
     {ar:"كبدة إسكندراني",en:"Alexandrian Liver",desc:"كبدة بالثوم والفلفل والليمون على الطريقة الإسكندراني.",v:[[SP,95],[PL,175]]},
     {ar:"سجق إسكندراني",en:"Alexandrian Sausage",desc:"سجق بلدي متشوح بالخضار والتوابل.",v:[[SP,95],[PL,175]]},
@@ -574,7 +574,7 @@ var MENU = [
     {ar:"بسطرمة",en:"Basterma",desc:"إضافة بسطرمة متشوحة.",v:[["",35]]},
     {ar:"سجق",en:"Sausage",desc:"إضافة سجق بلدي.",v:[["",35]]},
     {ar:"بطاطس محمرة",en:"Fries",desc:"بطاطس دهبية مقرمشة.",v:[["",45]]},
-    {ar:"عيش إضافي",en:"Extra Bread",desc:"رغيف عيش بلدي زيادة.",v:[["",10]]},
+    {ar:"عيش إضافي",en:"Extra Bread",desc:"رغيف بلدي أو شامي أو حبة كاملة زيادة.",v:[["",10]]},
     {ar:"صوص حار",en:"Hot Sauce",desc:"شطة آمون الخاصة.",v:[["",10]]}
    ]},
  { id:"drinks", ar:"المشروبات", en:"Drinks",
@@ -620,7 +620,7 @@ try {
   var saved = JSON.parse(localStorage.getItem("amun-cart-v1") || "null");
   if (saved){
     if (Array.isArray(saved.cart)) cart = saved.cart.filter(function(l){ return l && l.name && l.qty>0; })
-      .map(function(l){ l.extras = Array.isArray(l.extras)?l.extras:[]; delete l.bread; return l; });
+      .map(function(l){ l.extras = Array.isArray(l.extras)?l.extras:[]; return l; });
     if (saved.mode==="delivery" || saved.mode==="pickup") mode = saved.mode;
     if (typeof saved.areaIdx==="number" && CONFIG.deliveryAreas[saved.areaIdx]) areaIdx = saved.areaIdx;
   }
@@ -658,7 +658,10 @@ MENU.forEach(function(cat){
       (item.proposed ? '<span class="proposed">سعر مقترح</span>' : '') + '</div>' +
       '<p>' + esc(item.desc) + '</p>' +
       '<div class="variants" role="group" aria-label="اختر الحجم أو النوع">' + vars + '</div>' +
-      '<div class="baladi-note">🫓 ساندويتش بعيش بلدي</div>' +
+      '<div class="bread"><span class="lbl">العيش:</span>' +
+        '<button type="button" data-bread="بلدي" aria-pressed="true">بلدي</button>' +
+        '<button type="button" data-bread="شامي" aria-pressed="false">شامي</button>' +
+        '<button type="button" data-bread="حبة كاملة" aria-pressed="false">حبة كاملة</button></div>' +
       (EXTRAS_CATS[cat.id] ? '<div class="extras"><span class="lbl">إضافات اختيارية:</span>' +
         EXTRAS.map(function(e){ return '<button type="button" class="extra-chip" data-extra="' + e.id + '" aria-pressed="false">' + esc(e.ar) + ' <span class="price">+' + money(e.price) + '</span></button>'; }).join("") + '</div>' : '') +
       '<div class="row"><span class="stepper">' +
@@ -681,21 +684,25 @@ function findItem(id){
 }
 document.querySelectorAll(".item").forEach(function(card){
   var item = findItem(card.dataset.id);
-  var state = { vi:0, qty:1, extras:[] };
+  var state = { vi:0, bread:"بلدي", qty:1, extras:[] };
   card._state = state; card._item = item;
-  var baladiEl = card.querySelector(".baladi-note");
+  var breadEl = card.querySelector(".bread");
   var qtyEl = card.querySelector(".qty");
   var totalEl = card.querySelector(".add .total");
   function refresh(){
     var v = item.v[state.vi];
-    baladiEl.classList.toggle("show", v[0] === SP);
+    breadEl.classList.toggle("show", v[0] === SP);
     qtyEl.textContent = state.qty;
     totalEl.textContent = "· " + money((v[1] + extrasTotal(state.extras)) * state.qty);
     card.querySelectorAll(".variant").forEach(function(b,i){ b.setAttribute("aria-pressed", i===state.vi); });
     card.querySelectorAll("[data-extra]").forEach(function(b){ b.setAttribute("aria-pressed", state.extras.indexOf(b.dataset.extra) !== -1); });
+    card.querySelectorAll("[data-bread]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.bread===state.bread); });
   }
   card.querySelectorAll(".variant").forEach(function(b){
     b.addEventListener("click", function(){ state.vi = +b.dataset.vi; refresh(); });
+  });
+  card.querySelectorAll("[data-bread]").forEach(function(b){
+    b.addEventListener("click", function(){ state.bread = b.dataset.bread; refresh(); });
   });
   card.querySelectorAll("[data-extra]").forEach(function(b){
     b.addEventListener("click", function(){
@@ -713,11 +720,12 @@ document.querySelectorAll(".item").forEach(function(card){
   card.querySelector(".add").addEventListener("click", function(){
     var v = item.v[state.vi];
     var extras = state.extras.slice().sort();
-    var key = card.dataset.id + "|" + state.vi + "|" + extras.join(",");
+    var isSandwich = v[0] === SP;
+    var key = card.dataset.id + "|" + state.vi + "|" + (isSandwich ? state.bread : "") + "|" + extras.join(",");
     var line = null;
     cart.forEach(function(l){ if (l.key===key) line = l; });
     if (line) line.qty += state.qty;
-    else cart.push({ key:key, catId:card.dataset.id.split("-").slice(0,-1).join("-"), name:item.ar, variant:v[0], price:v[1], qty:state.qty, extras:extras });
+    else cart.push({ key:key, catId:card.dataset.id.split("-").slice(0,-1).join("-"), name:item.ar, variant:v[0], bread:isSandwich?state.bread:"", price:v[1], qty:state.qty, extras:extras });
     updateCart();
     toast("اتضاف للسلة: " + item.ar + (v[0] ? " (" + v[0] + ")" : ""));
   });
@@ -781,7 +789,7 @@ function renderLines(){
   }
   $("#checkoutArea").style.display = "";
   box.innerHTML = cart.map(function(l, i){
-    var opts = [l.variant, l.variant===SP ? "عيش بلدي" : ""].filter(Boolean).join(" · ");
+    var opts = [l.variant, l.bread ? "عيش " + l.bread : ""].filter(Boolean).join(" · ");
     var exNames = (l.extras||[]).map(function(id){ var e=extraById(id); return e ? e.ar + " (+" + money(e.price) + ")" : ""; }).filter(Boolean);
     var chips = EXTRAS_CATS[l.catId] ? '<div class="extras">' + EXTRAS.map(function(e){
       return '<button type="button" class="extra-chip" data-act="extra" data-extra="' + e.id + '" data-i="' + i + '" aria-pressed="' + ((l.extras||[]).indexOf(e.id)!==-1) + '">' + esc(e.ar) + ' <span class="price">+' + money(e.price) + '</span></button>';
@@ -916,7 +924,7 @@ function orderText(){
   }
   lines.push("------------------------");
   cart.forEach(function(l){
-    var opts = [l.variant, l.variant===SP ? "عيش بلدي" : ""].filter(Boolean).join(" · ");
+    var opts = [l.variant, l.bread ? "عيش " + l.bread : ""].filter(Boolean).join(" · ");
     lines.push("• " + l.qty + " × " + l.name + (opts ? " (" + opts + ")" : "") +
       " — " + money(lineUnit(l)) + " للواحد = " + money(lineUnit(l)*l.qty));
     (l.extras||[]).forEach(function(id){
