@@ -448,6 +448,48 @@ footer a{color:#DCE9E2}footer a:hover{color:var(--gold)}
 .hero-media .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
 .modal-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cats{flex-wrap:nowrap}
+
+/* ===== V8 hero refinement ===== */
+.topbar .wrap{gap:.6rem;padding-block:.45rem}
+.logo-mark{width:40px;height:40px;flex-basis:40px;font-size:1.1rem}
+.brand{gap:.55rem}.brand .latin{font-size:1.3rem}.brand .arabic{font-size:1.05rem}
+.brand small{font-size:.6rem}
+.icon-btn{width:2.5rem;height:2.5rem}
+.cart-btn{padding:.45rem .95rem;min-height:2.5rem}
+.menu-tools{top:54px}
+.hero-grid{min-height:min(72vh,560px)}
+.hero-grid>div:first-child{padding:3.2rem 0 3.6rem;max-width:560px}
+.hero::before{background:linear-gradient(to left,rgba(24,60,59,.78) 6%,rgba(24,60,59,.48) 42%,rgba(24,60,59,.05) 72%);z-index:2}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.15;text-wrap:balance;text-shadow:0 1px 8px rgba(24,60,59,.35)}
+.tagline{font-size:.82rem;letter-spacing:.22em;opacity:.92;margin:.55rem 0 0}
+.hero p.lead{font-size:clamp(1.05rem,2.6vw,1.25rem);margin:.7rem 0 1.4rem;text-shadow:0 1px 6px rgba(24,60,59,.4)}
+.hero-ctas{margin-bottom:0;align-items:center}
+.cta{padding:1rem 2.4rem;font-size:1.12rem;min-height:3.4rem}
+.cta.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.65);box-shadow:none;padding:.8rem 1.6rem;font-size:1rem;min-height:3rem}
+.hero-media .frame img{object-position:32% 50%}
+.info-strip{background:var(--deep-green);color:#E8F2EB;border-bottom:3px solid var(--gold)}
+.info-strip-inner{display:flex;flex-wrap:wrap;gap:.35rem 1.6rem;justify-content:center;padding-block:.65rem;font-weight:800;font-size:.92rem;text-align:center}
+.info-strip-inner span{display:inline-flex;align-items:center;gap:.5rem}
+.info-strip-inner span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+@media(max-width:640px){
+  .topbar .wrap{gap:.5rem;padding-block:.4rem}
+  .logo-mark{width:36px;height:36px;flex-basis:36px;font-size:1rem}
+  .brand .latin{font-size:1.15rem;letter-spacing:.18em}.brand .arabic{font-size:.98rem}
+  .brand small{display:none}
+  .icon-btn{width:2.4rem;height:2.4rem}
+  .cart-btn{padding:.4rem .8rem;min-height:2.4rem;font-size:.92rem}
+  .menu-tools{top:50px}
+  .hero-grid{min-height:min(68vh,520px)}
+  .hero-grid>div:first-child{padding:2.2rem 0 2.4rem;max-width:100%}
+  .hero::before{background:linear-gradient(to top,rgba(24,60,59,.86) 8%,rgba(24,60,59,.5) 52%,rgba(24,60,59,.08) 82%)}
+  .hero-media .frame img{object-position:30% 42%}
+  .hero h1{font-size:clamp(1.95rem,9vw,2.5rem);line-height:1.2}
+  .tagline{font-size:.72rem}
+  .hero p.lead{font-size:1.05rem;margin:.6rem 0 1.2rem}
+  .cta{padding:.9rem 2rem;font-size:1.05rem;min-height:3.2rem}
+  .cta.ghost{padding:.7rem 1.3rem;font-size:.95rem;min-height:2.8rem}
+  .info-strip-inner{gap:.3rem 1rem;font-size:.85rem;padding-block:.55rem}
+}
 </style>
 </head>
 <body>
@@ -482,19 +524,10 @@ footer a{color:#DCE9E2}footer a:hover{color:var(--gold)}
       <span class="eyebrow">AMUN · آمون</span>
       <h1>الطعم المصري… بروح جديدة.</h1>
       <div class="tagline" dir="ltr">Authentic Egyptian Food, Modern Vibes</div>
-      <p class="lead">أكلات بتحبها، بجودة تليق بيك. فول وطعمية وفطار طوال اليوم، وحواوشي وكشري وطواجن في مواعيدها.</p>
+      <p class="lead">أكلات بتحبها، بجودة تليق بيك.</p>
       <div class="hero-ctas">
         <a class="cta" href="#menu">اطلب دلوقتي</a>
         <a class="cta ghost" href="#best">الأكثر طلبًا</a>
-      </div>
-      <div class="chips">
-        <span class="chip">الفطار طوال اليوم</span><span class="chip">الكشري من 12 ظهرًا</span>
-        <span class="chip">الطواجن من 4 عصرًا</span><span class="chip">توصيل أو استلام · كاش</span>
-      </div>
-      <div class="hero-stats">
-        <div><b>11</b><span>قسم في المنيو</span></div>
-        <div><b>62</b><span>صنف مصري</span></div>
-        <div><b>3</b><span>أنواع عيش للفطار</span></div>
       </div>
     </div>
     <div class="hero-media">
@@ -503,6 +536,13 @@ footer a{color:#DCE9E2}footer a:hover{color:var(--gold)}
     </div>
   </div>
 </section>
+
+<div class="info-strip" aria-label="مواعيد ومعلومات الطلب">
+  <div class="wrap info-strip-inner">
+    <span>الفطار طوال اليوم</span><span>الكشري من 12 ظهرًا</span><span>الطواجن من 4 عصرًا</span><span>توصيل أو استلام · كاش</span>
+  </div>
+</div>
+
 
 <section class="section wrap" aria-label="أقسام المنيو">
   <div class="sec-head"><div><span class="en" dir="ltr">Explore</span><h2>اتصفح الأقسام</h2><hr class="gold-rule" /></div><p>اختار قسمك وروح له على طول</p></div>
